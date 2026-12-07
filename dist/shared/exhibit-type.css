@@ -1,0 +1,24 @@
+/* Reading hierarchy shared by the gallery notes and field books. */
+.walkthrough #frontalTextPanel #frontalTitle,#exhibit-text #text-title{
+  font:400 clamp(1.8rem,3vw,2.6rem)/1.09 Georgia,serif;letter-spacing:-.025em;text-wrap:balance;
+}
+.walkthrough #frontalReading h3,#exhibit-text .station-text-label,#station .station-text-label{
+  font:600 .75rem/1.5 system-ui;letter-spacing:.09em;text-transform:uppercase;
+}
+.walkthrough #frontalReading section+section{margin-block-start:1.65rem}
+.walkthrough #frontalReading p,#exhibit-text #text-copy{line-height:1.62;text-wrap:pretty}
+#archive .research-page h3,.exhibit-book .research-page h3{letter-spacing:-.035em;text-wrap:balance}
+#archive .book-leaf h4,.exhibit-book .book-leaf h4{
+  font:600 .78rem/1.45 system-ui;letter-spacing:.1em;text-transform:uppercase;
+}
+#archive .book-leaf figcaption,.exhibit-book .book-leaf figcaption{font:400 .83rem/1.55 system-ui;max-width:52ch}
+.walkthrough #silk-hover-title,.walkthrough .facing-film.film-in-place>header h2{
+  background:transparent;color:#fff6e6;text-shadow:0 1px 3px #171813,0 1px 8px #171813,0 0 2px #111;
+  font:400 clamp(1.12rem,2.2vw,1.7rem)/1.16 Georgia,serif;letter-spacing:-.018em;text-wrap:balance
+}
+.walkthrough .silk-journey{background:#1b1b18ed;color:#f4efe3;border:0;border-inline-start:1px solid #a89b81;padding:12px 17px;font:400 .85rem/1.55 system-ui}
+#silk-design-trial{background:#f4f1e7;color:#24261f;border-color:#aaa79a;padding:clamp(20px,4vw,38px)}
+#silk-design-trial h2{font:400 clamp(1.65rem,3vw,2.25rem)/1.12 Georgia,serif;margin:0 40px 18px 0;letter-spacing:-.025em}
+#silk-design-trial p{max-width:55ch;line-height:1.56;color:#393d33}
+#silk-design-trial button{background:#242821;color:#faf6eb;border:1px solid #666d5c}
+#silk-design-trial button[aria-pressed=true]{background:#ece8d8;color:#22271e;outline:2px solid #706142}

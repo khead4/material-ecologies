@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Synthetic Apiary · Material Ecologies</title>
+<link rel="stylesheet" href="/shared/research-book.css">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#161616;color:#e6e6e6;font:15px system-ui}canvas.scene{position:fixed;inset:0;display:block;touch-action:none}header,footer{position:fixed;left:16px;right:16px;display:flex;align-items:start;justify-content:space-between;gap:12px;pointer-events:none}header{top:16px}footer{bottom:16px;align-items:end}nav{display:flex;gap:8px;flex-wrap:wrap;justify-content:end}h1,h2{font-family:Georgia,serif;font-weight:400;margin:4px 0 12px}h1{font-size:clamp(22px,4vw,40px);margin:3px 0}small{letter-spacing:.15em;text-transform:uppercase}button,a{color:inherit}button{font:inherit;background:#181818ed;color:#e6e6e6;border:1px solid #7f7f7f;min-height:44px;padding:8px 12px;cursor:pointer;pointer-events:auto}button:hover,button:focus-visible{background:#363636;outline:2px solid #e6e6e6;outline-offset:2px}button svg{width:24px;height:24px;display:block;stroke:currentColor;fill:none;stroke-width:1.5;stroke-linejoin:round;stroke-linecap:round}.label,#status,footer p{background:#141414db;padding:8px 12px;margin:0}#status{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%)}dialog{background:#1d1d1d;color:#e6e6e6;border:1px solid #7f7f7f;padding:clamp(16px,4vw,36px);max-width:min(560px,calc(100% - 32px));max-height:85vh}dialog::backdrop{background:#070707ae}dialog form{display:flex;justify-content:end}ol{padding-left:24px}li button{border:0;background:transparent;text-align:left;width:100%}#touch{display:none;gap:4px}#touch button{padding:6px;min-width:44px}@media(pointer:coarse){#touch{display:flex}footer p{display:none}}[hidden]{display:none!important}
+
+nav .tool,#actions .tool,.round-close{display:grid;place-items:center;width:44px;padding:0;border-radius:50%}
+#plan{position:fixed;z-index:3;top:74px;right:16px;width:min(300px,90vw);max-height:75vh;overflow:auto;background:#161616e8;border:1px solid #7d7d7d;padding:12px}
+#plan canvas{width:100%;height:auto}#plan ol{margin:0}#plan li button{min-height:35px}
+#station video,#station img{display:block;width:100%;max-height:60vh;object-fit:contain;background:#0d0d0d}
+#station figure{margin:0}#station figcaption{font-size:12px;margin-top:8px}
+#station[data-view="film"]{width:min(880px,calc(100% - 24px));max-width:none}
+#station[data-view="full"]{width:min(1100px,calc(100% - 24px));max-width:none}
+#station[data-view="full"] video{max-height:66vh}
+#actions{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+#origin{background:#181818ed;border:1px solid #7f7f7f;pointer-events:auto}
+#origin svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.5}
+#actions .tool[aria-pressed="true"],#actions .tool[aria-expanded="true"]{background:#363636;border-color:#acacac}
+#exhibit-text{position:fixed;z-index:4;right:16px;top:50%;transform:translateY(-50%);width:min(355px,calc(100% - 32px));max-height:60vh;overflow:auto;background:#1c1c1cf5;border:1px solid #7f7f7f;padding:18px}
+#exhibit-text img{width:100%;max-height:25vh;object-fit:cover}
+#close-text{float:right}#exhibit-text p{line-height:1.55}
+#text-credit{font-size:11px;color:#c8c8c8}
+#exit-front{position:fixed;z-index:4;left:16px;top:102px}
+#resume-walk{display:none}
+@media(pointer:coarse){#resume-walk{display:inline-flex;align-items:center}}
+#film-menu{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+@media(max-width:680px){footer{flex-wrap:wrap;justify-content:center}footer p{display:none}#exhibit-text{top:auto;bottom:84px;transform:none;max-height:55vh}}
+#credits{font-size:12px}
+@media(max-width:520px){header h1{font-size:22px}header{gap:4px}nav{gap:4px}nav .tool{width:39px}}
+#museum-nav,#actions,#film-menu{background:#000000aa;backdrop-filter:blur(8px);border:1px solid #80808033;border-radius:7px;padding:3px}
+#museum-nav .tool,#actions .tool,#film-menu button{position:relative;border-radius:6px;border:1px solid transparent;background:transparent;color:#dadada}
+#museum-nav .tool:is(:hover,:focus-visible),#actions .tool:is(:hover,:focus-visible),#film-menu button:is(:hover,:focus-visible){border-color:#979797;background:#292929;color:#f3f3f3}
+#actions{position:fixed;left:16px;bottom:76px;max-width:calc(100% - 32px);justify-content:start;z-index:3}
+#inspect{background:#b8b8b8;color:#181818;border-radius:5px;border-color:#bbbbbb}
+#plan,#station,#text-scroll{scrollbar-width:thin;scrollbar-color:#717171 #141414;overscroll-behavior:contain;touch-action:pan-y;color-scheme:dark}
+#exhibit-text{inset:88px 16px 95px auto;transform:none;width:min(475px,46vw);max-height:none;overflow:hidden;display:flex;flex-direction:column;gap:6px;background:#0d0d0de8;backdrop-filter:blur(10px);box-shadow:0 22px 70px #000000cc;padding:clamp(16px,2.5vw,34px)}
+#text-title{font:400 clamp(30px,3.3vw,46px)/1.1 Georgia,serif;padding-right:44px;margin:4px 0 10px}
+#text-number{padding-right:45px;color:#cccccc}
+#close-text{position:absolute;top:12px;right:12px}
+#text-scroll{min-height:0;overflow-y:auto;scrollbar-gutter:stable;padding:16px 12px 0 0;border-top:1px solid #8383834f}
+#text-scroll:focus-visible{outline:1px solid #a3a3a3}
+#text-scroll p{font:400 clamp(15px,1.4vw,18px)/1.62 system-ui;margin:0 0 1rem}
+#text-scroll .text-lead{color:#ededed;font:400 clamp(17px,1.7vw,21px)/1.55 Georgia,serif}
+#text-scroll .text-question{border-left:2px solid #8e8e8e;padding-left:.8rem;font-family:Georgia,serif;font-style:italic}
+#text-scroll #text-credit{font-size:12px}
+@media(max-width:680px){#exhibit-text{inset:70px 10px 142px;width:auto}#museum-nav{gap:2px}}
+#external-film{display:block;width:100%;aspect-ratio:16/9;border:0;background:#0d0d0d;max-height:60vh}
+.station-icon{display:inline-grid;place-items:center;width:44px;height:44px;min-height:44px;padding:0;border-radius:6px;border:1px solid #818181;background:#191919;color:#e2e2e2;vertical-align:middle}
+.station-icon svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.station-icon:disabled{opacity:.35;cursor:default}.reader-navigation{display:flex;justify-content:start;gap:6px}
+.round-close{height:44px;min-height:44px;font-size:22px;line-height:1}
+/* Give icon-only actions readable labels on hover and keyboard focus. */
+:is(#museum-nav,#actions,#film-menu,.reader-navigation) :is(button,a)[aria-label],
+#station-source,.round-close{position:relative}
+#exit-front,#close-text{position:absolute}
+:is(#museum-nav,#actions,#film-menu,.reader-navigation) :is(button,a)[aria-label]::after,
+#station-source::after,.round-close::after{
+  content:attr(aria-label);position:absolute;z-index:10;bottom:calc(100% + 5px);left:50%;
+  transform:translateX(-50%);visibility:hidden;pointer-events:none;white-space:nowrap;
+  padding:5px 8px;border:1px solid #777;border-radius:4px;background:#171717;color:#f6f6f6;
+  font:500 12px/1.3 system-ui;
+}
+:is(#museum-nav,#actions,#film-menu,.reader-navigation) :is(button,a)[aria-label]:is(:hover,:focus-visible)::after,
+#station-source:is(:hover,:focus-visible)::after,.round-close:is(:hover,:focus-visible)::after{visibility:visible}
+#museum-nav :is(button,a)[aria-label]::after,#close-text::after,#station .round-close::after{
+  bottom:auto;top:calc(100% + 5px);left:auto;right:0;transform:none;
+}
+#actions #inspect::after,#exit-front::after,#station-source::after{left:0;transform:none}
+#museum-nav{pointer-events:auto;flex-wrap:nowrap}
+#screen-playback{position:fixed;top:0;left:0;width:320px;height:188px;transform-origin:0 0;z-index:1;background:#080808;overflow:hidden}
+#close-screen{position:fixed;z-index:5;top:16px;left:16px;background:#16130f;color:#fff;border:1px solid #aa8256}
+#screen-playback :is(video,iframe){display:block;width:100%;height:100%;border:0;object-fit:contain}
+#exit{position:fixed;bottom:max(16px,env(safe-area-inset-bottom));right:max(16px,env(safe-area-inset-right));z-index:5;background:#151515db;backdrop-filter:blur(8px)}
+#exit #exit-footsteps{position:absolute;right:0;bottom:1px;width:15px;height:15px;background:#151515;border-radius:50%}
+#exit::after{content:attr(aria-label);visibility:hidden;position:absolute;right:0;bottom:calc(100% + 6px);padding:5px 8px;white-space:nowrap;background:#171717;color:#f6f6f6;border:1px solid #777;border-radius:4px;font:500 12px/1.3 system-ui;pointer-events:none}
+#exit:is(:hover,:focus-visible)::after{visibility:visible}
+footer{right:70px}
+
+/* Keep the active panel inside the available viewport, with persistent controls. */
+body{--gallery-top:110px;--gallery-bottom:112px}
+#plan,#exhibit-text{top:var(--gallery-top);bottom:auto;max-height:calc(100dvh - var(--gallery-top) - var(--gallery-bottom));}
+#exhibit-text{
+  --reader-gutter:max(clamp(96px,15vw,320px),env(safe-area-inset-right));
+  right:var(--reader-gutter);
+  bottom:var(--gallery-bottom);
+  width:min(490px,37vw,calc(100vw - var(--reader-gutter) - 24px));
+  max-height:none;
+  margin:0;
+  padding:clamp(22px,2.3vw,38px);
+  overflow-wrap:anywhere;
+}
+#text-scroll{padding-inline-end:clamp(12px,1.4vw,24px)}
+@media(max-width:800px){
+  #exhibit-text{inset-inline:16px clamp(32px,8vw,64px);width:auto;top:auto;max-height:44dvh;padding:16px 20px}
+}
+#plan{z-index:6;width:min(340px,calc(100vw - 32px));padding-top:0}
+.plan-heading{position:sticky;top:0;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:10px;background:#161616;padding:10px 0}
+.plan-heading h2{margin:0;font-size:22px}
+#plan canvas{display:block;max-height:min(240px,32dvh);object-fit:contain}
+#plan li button{font-size:15px;line-height:1.35}
+#exhibit-text img{object-fit:contain}
+#station[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:10px;width:min(910px,calc(100vw - 24px));max-height:calc(100dvh - 24px);max-width:none;overflow:hidden;padding:clamp(12px,2.2vw,28px)}
+#station[open][data-view="full"]{width:min(1180px,calc(100vw - 24px))}
+.film-heading{display:flex;align-items:start;justify-content:space-between;gap:12px;min-width:0}
+.film-heading h2{margin:3px 0 0;font:400 clamp(22px,3vw,37px)/1.06 Georgia,serif;overflow-wrap:anywhere}
+.film-heading form{flex:none}
+.film-content{min-height:0;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#888 #171717}
+#station video,#station #external-film{max-height:min(62dvh,calc(100dvh - 186px));object-fit:contain}
+#station #external-film{width:min(100%,calc(min(62dvh,100dvh - 186px) * 16 / 9));margin-inline:auto}
+.film-dock{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.film-dock #film-menu{margin-top:0;gap:4px}
+#credits{line-height:1.45;margin:8px 0;color:#e4e4e4}
+#reading p{font-size:16px;line-height:1.55}
+.film-content:has(.film-media:not([hidden]) + #reading:not([hidden])){
+  display:grid;
+  grid-template-columns:minmax(0,1.85fr) minmax(280px,1fr);
+  gap:clamp(18px,2.5vw,36px);
+}
+.film-media,#reading{min-width:0}
+.film-media + #reading:not([hidden]){
+  overflow-wrap:anywhere;
+}
+@media(min-width:801px){
+  .film-content:has(.film-media:not([hidden]) + #reading:not([hidden])) > #reading{
+    overflow:auto;
+    border-left:1px solid #ffffff30;
+    padding-inline:clamp(16px,2vw,28px) 12px;
+    scrollbar-width:thin;
+  }
+  .film-content:has(.film-media:not([hidden]) + #reading:not([hidden])) > .film-media{overflow:auto}
+}
+@media(max-width:800px){
+  .film-content:has(.film-media:not([hidden]) + #reading:not([hidden])){grid-template-columns:minmax(0,1fr)}
+  .film-media:not([hidden]) + #reading:not([hidden]){border-top:1px solid #ffffff30;padding-top:16px}
+}
+@media(max-width:680px){
+  #exhibit-text{padding:14px 18px}
+  #text-title{font-size:clamp(22px,5vw,32px)}
+  #plan{right:10px}
+  .film-dock #film-menu{flex:1 1 220px}
+}
+/* The two illuminated color stops in the gallery’s amber glass trim. */
+:root{
+  --reader-amber:#de792e;
+  --reader-amber-rule:#a34a20;
+  --reader-ivory:#faf3e8;
+}
+:is(#text-scroll,#station .film-content,#station #reading,#station .film-media){scrollbar-color:var(--reader-amber) #211912}
+#exhibit-text{border-color:var(--reader-amber-rule)}
+#text-scroll{border-top-color:var(--reader-amber-rule)}
+:is(#text-number,#station-number){color:var(--reader-ivory)}
+:is(#text-scroll,#reading) .text-question{
+  border-inline-start:2px solid var(--reader-amber);
+  padding-inline-start:.8rem;
+}
+#station .film-media + #reading{border-color:var(--reader-amber-rule)}
+:is(#exhibit-text,#station) :focus-visible{outline:2px solid var(--reader-amber);outline-offset:2px}
+#station video:fullscreen,#screen-playback video:fullscreen{
+  width:100%;height:100%;max-width:none;max-height:none;background:#000;object-fit:contain;
+}
+.screen-reader-title{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+body>header{justify-content:flex-end}
+#role-prompt{position:fixed;z-index:6;bottom:82px;left:50%;transform:translateX(-50%);background:#251a12;color:#fff0db;border:1px solid #de792e;padding:9px 16px}
+#reading-table-book{position:fixed;z-index:5;left:50%;bottom:clamp(85px,15vh,140px);transform:translateX(-50%);width:52px;height:52px;background:#201811;color:#fff1cf;border:1px solid #c59763}
+#role-guide strong,#role-guide span{display:block}
+#role-guide strong{font:400 17px Georgia,serif;color:#f8e8cb;margin-bottom:3px}
+#role-guide span{color:#ddc39f;line-height:1.35}
+#role-guide{position:fixed;top:16px;left:16px;z-index:4;background:#151310e8;color:#f3e8d6;padding:8px 12px;font-size:13px;max-width:calc(100vw - 184px)}
+#screen-playback:has(.film-seek:not([hidden])) video{height:calc(100% - 28px)}
+.film-seek{display:flex;align-items:center;gap:8px;padding:3px 8px;height:28px;background:#17120e;color:#f8efe2;box-sizing:border-box}
+.film-seek input{flex:1;min-width:0;margin:0;accent-color:#de792e;cursor:pointer}
+.film-seek output{min-width:56px;font-size:11px;text-align:right;font-variant-numeric:tabular-nums}
+.film-seek input:focus-visible{outline:2px solid #ffc895}
+#role-prompt.floor-checkpoint{bottom:auto;transform:translate(-50%,-50%);width:44px;height:44px;padding:0;border:0;border-radius:50%;background:transparent}
+#role-prompt.floor-checkpoint:is(:hover,:focus-visible){outline:2px solid #ffd2a2;outline-offset:1px;background:#b9692928}
+:is(#stair-controls,#house-controls){position:fixed;z-index:5;left:16px;bottom:clamp(115px,18vh,169px);width:min(310px,calc(100vw - 32px));padding:12px;background:#211911ef;border:1px solid #9e764e;color:#f7e5c9}
+:is(#stair-controls,#house-controls,#stair-text,#house-text) h2{font-size:1.35rem;margin:0 0 6px}
+:is(#stair-controls,#house-controls) p{margin:0 0 8px}
+#stair-controls button,#stair-text button{border-color:#a77c51;background:#36271b}
+:is(#stair-text,#house-text){background:#211911;color:#f7e5c9;border-color:#a77c51}
+.stair-actions{display:flex;gap:8px}
+#stair-text li{margin-block:8px}
+:is(#stair-text,#house-text) form{float:right;margin-left:10px}
+:is(#stair-text,#house-text)::backdrop{background:#08060599}
+</style>
+<link rel="stylesheet" href="./workshop.css?v=silk-threshold">
+<script>if(new URLSearchParams(location.search).get("folio")==="1")document.documentElement.classList.add("museum-folio");</script><link rel="stylesheet" href="/shared/museum-folio.css"><link rel="stylesheet" href="/shared/circular-controls.css?v=1">
+<body>
+<header><h1 class="screen-reader-title">Synthetic Apiary</h1><nav id="museum-nav" aria-label="Museum controls">
+
+<button class="tool" id="reset-view" aria-label="Recenter view"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="4"/><path d="m14 14 3.4 3.4M4 8a8.5 8.5 0 1 1-.5 7.3M3 4.5v4h4"/></svg></button>
+<button class="tool" id="book" aria-label="Research book"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6c-3-2-6-2-9-1v13c3-1 6-1 9 1 3-2 6-2 9-1V5c-3-1-6-1-9 1Zm0 0v13"/></svg></button>
+<button class="tool" id="plan-toggle" aria-label="Floor plan" aria-controls="plan" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 6 6-2 6 3 6-2v13l-6 2-6-3-6 2V6Zm6-2v13m6-10v13"/></svg></button>
+</nav></header>
+<button class="round-close" id="close-screen" type="button" aria-label="Close gallery film" title="Close gallery film" hidden>×</button>
+<div id="screen-playback" hidden><video id="screen-video" controls playsinline preload="metadata" hidden></video><div class="film-seek" id="screen-seek" hidden><input type="range" min="0" max="0" step="0.1" aria-label="Seek through the gallery film"><output></output></div><iframe id="screen-embed" title="Station film" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" hidden></iframe></div>
+<p id="status" role="status">Opening Synthetic Apiary…</p>
+<footer><p id="hint" hidden>WASD or arrows to walk · Drag to look · E to watch · T for text · F for front view</p><div id="actions" hidden><button class="tool" id="expand-screen" type="button" aria-label="Full view of current film" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4H4v4m12-4h4v4M4 16v4h4m12-4v4h-4"/></svg></button><button class="tool" id="inspect" aria-pressed="false" type="button" aria-label="Play station film" aria-keyshortcuts="E"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="play-shape" d="M9 5.5 19 12 9 18.5Z" fill="currentColor" stroke="none"/><path class="stop-shape" d="M7 7h10v10H7z" fill="currentColor" stroke="none"/></svg><span class="film-complete-badge" aria-hidden="true">✓</span></button><a class="tool" id="origin" href="https://www.oxman.com/projects/synthetic-apiary" target="_blank" rel="noopener" aria-label="Original source"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21v-9m0 3C6 15 3 11 3 6c5 0 9 3 9 9Zm0-3c0-5 3-8 9-8 0 5-3 8-9 8Z"/></svg></a><button class="tool" id="front" aria-label="Front view" aria-pressed="false" aria-keyshortcuts="F"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 14H3.5V3.5h17V14H17M6 21c.8-2.8 3-4 6-4s5.2 1.2 6 4"/><circle cx="12" cy="13.5" r="2.6"/></svg></button><button class="tool" id="read" aria-label="Text description" aria-expanded="false" aria-controls="exhibit-text" aria-keyshortcuts="T"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 6V4h14v2M12 4v16m-4 0h8"/></svg></button></div><div id="touch" aria-label="Movement controls" hidden><button data-key="ArrowLeft" aria-label="Step left">←</button><button data-key="ArrowUp" aria-label="Walk forward">↑</button><button data-key="ArrowDown" aria-label="Walk backward">↓</button><button data-key="ArrowRight" aria-label="Step right">→</button></div></footer>
+<button class="station-icon" id="exit" aria-label="Return to museum"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21h16M7 21V4h10v17M7 4l7-1v18m-3-9v1"/></svg><svg id="exit-footsteps" viewBox="0 0 16 16" aria-hidden="true" hidden><path d="M3 8c-2 0-2-4 0-4s2 4 0 4Zm1 4h.01m7-6c-2 0-2-4 0-4s2 4 0 4Zm1 4h.01"/></svg></button>
+<button id="exit-front" class="round-close" aria-label="Exit front view" hidden>×</button>
+<aside id="exhibit-text" aria-labelledby="text-title" hidden><button id="close-text" class="round-close" aria-label="Close exhibit text">×</button><small id="text-number"></small><h2 id="text-title"></h2><div id="text-scroll" tabindex="0" aria-label="Station description"><p class="text-lead" id="text-lead"></p><p id="text-copy"></p><p class="text-question" id="text-question"></p><img id="text-photo" alt=""><p id="text-credit"></p></div><nav class="reader-navigation" aria-label="Station navigation"><button class="station-icon" id="text-prev" type="button" aria-label="Previous station"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14 5-7 7 7 7"/></svg></button><button class="station-icon" id="text-next" type="button" aria-label="Next station"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m10 5 7 7-7 7"/></svg></button><a class="station-icon" id="text-source" aria-label="Original source" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21v-9m0 3C6 15 3 11 3 6c5 0 9 3 9 9Zm0-3c0-5 3-8 9-8 0 5-3 8-9 8Z"/></svg></a></nav></aside>
+<aside id="plan" hidden aria-label="Honeycomb floor plan"><div class="plan-heading"><h2>Floor plan</h2><button id="close-plan" class="round-close" type="button" aria-label="Close floor plan">×</button></div><canvas id="plan-map" width="276" height="240" aria-label="Three connected hexagonal cells containing ten stations"></canvas><ol id="plan-list"></ol></aside>
+<dialog id="station" aria-labelledby="station-title"><div class="film-heading"><div><small id="station-number"></small><h2 id="station-title"></h2></div><form method="dialog"><button class="round-close" aria-label="Close station">×</button></form></div><div class="film-content"><div class="film-media" hidden><video id="film" controls playsinline preload="metadata" hidden></video><div class="film-seek" id="detail-seek" hidden><input type="range" min="0" max="0" step="0.1" aria-label="Seek through the station film"><output></output></div><iframe id="external-film" title="Station film" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" hidden></iframe><p id="credits"><span id="media-credit"></span> <a id="media-license" href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener" hidden>License</a></p></div><section id="reading" tabindex="0" aria-label="Station description" hidden><figure><img id="station-photo" alt=""><figcaption id="caption"></figcaption></figure><p class="text-lead" id="station-lead"></p><p id="station-copy"></p><p class="text-question" id="station-question"></p></section></div><div class="film-dock"><div id="film-menu" hidden><button id="film-full" type="button" aria-label="Full view" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4H4v4m12-4h4v4M4 16v4h4m12-4v4h-4"/></svg></button><button class="station-icon" id="film-text" type="button" aria-expanded="false" aria-controls="reading" aria-label="Text description" aria-keyshortcuts="T"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 6V4h14v2M12 4v16m-4 0h8"/></svg></button><button class="station-icon" id="film-prev" type="button" aria-label="Previous station"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14 5-7 7 7 7"/></svg></button><button class="station-icon" id="film-next" type="button" aria-label="Next station"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m10 5 7 7-7 7"/></svg></button><button id="city-reflect" type="button" hidden>Mark finished</button><button id="resume-walk" type="button">Resume walking</button></div><a class="station-icon" id="station-source" aria-label="Original source" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21v-9m0 3C6 15 3 11 3 6c5 0 9 3 9 9Zm0-3c0-5 3-8 9-8 0 5-3 8-9 8Z"/></svg></a></div></dialog>
+<button id="reading-table-book" class="round-close" type="button" aria-label="Open the research book at the reading table" title="Open research book" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6C9 4 5 4 3 5v14c4-1 7-1 9 1 2-2 5-2 9-1V5c-2-1-6-1-9 1zm0 0v14"/></svg></button><aside id="role-guide" aria-label="Gallery guide" hidden><div class="guide-heading"><small id="guide-room-number" hidden></small><h2 id="guide-location"></h2></div><span id="guide-next"></span></aside><button id="role-prompt" type="button" hidden><svg aria-hidden="true" viewBox="0 0 32 32"><path class="marker-diamond" d="M16 2.5 29.5 16 16 29.5 2.5 16Z"/><path class="marker-check" d="m10 16 4 4 8-9"/></svg></button>
+<dialog id="workshop" aria-labelledby="workshop-title"><div class="workshop-header"><h1 id="workshop-title">Build a City Block</h1><form method="dialog"><button type="submit" class="round-close" aria-label="Close workshop">×</button></form></div><div class="workshop-body"></div></dialog>
+<section id="stair-controls" hidden aria-labelledby="stair-title">
+<h2 id="stair-title">Make the next step possible</h2>
+<p id="stair-status" role="status">Watch the walker reach the gap.</p>
+<div class="stair-actions">
+<button type="button" id="stair-action" class="round-close" aria-label="Watch the walker" title="Watch the walker"><span aria-hidden="true">▶</span></button>
+<button type="button" id="stair-read" class="round-close" aria-label="Read about the sculpture" aria-keyshortcuts="T" title="Read about the sculpture (T)">T</button>
+</div>
+</section>
+<dialog id="stair-text" aria-labelledby="stair-text-title">
+<form method="dialog"><button class="round-close" aria-label="Close explanation" title="Close explanation">×</button></form>
+<h2 id="stair-text-title">Make the next step possible</h2>
+<ol><li><strong>Watch.</strong> The walker stops at the gap.</li><li><strong>Help.</strong> The helper slides the stair into place.</li><li><strong>Cross.</strong> The walker uses the stair to reach the landing.</li></ol>
+<p><strong>In Missions 3 and 4</strong><br>One person tests where people arrive. Another puts the doorway there.</p>
+</dialog>
+<section id="house-controls" hidden aria-labelledby="house-title"><h2 id="house-title">Build a house someone can enter</h2>
+<p id="house-status" role="status"></p>
+<div class="stair-actions">
+<button class="round-close" type="button" data-house="floor" aria-label="Place the foundation" title="Place the foundation">▱</button>
+<button class="round-close" type="button" data-house="walls" aria-label="Raise the walls" title="Raise the walls">▥</button>
+<button class="round-close" type="button" data-house="windows" aria-label="Fit the windows" title="Fit the windows">⊞</button>
+<button class="round-close" type="button" data-house="roof" aria-label="Set the roof" title="Set the roof">⌂</button>
+<button class="round-close" type="button" data-house="door" aria-label="Fit the doorway" title="Fit the doorway">⇥</button>
+<button class="round-close" type="button" data-house="test" aria-label="Test the walk" title="Test the walk">▶</button>
+<button class="round-close" type="button" data-house="landing" aria-label="Add a step-free landing" title="Add a step-free landing">＋</button>
+<button class="round-close" type="button" data-house="reset" aria-label="Build again" title="Build again">↻</button>
+<button id="house-orbit" class="round-close" type="button" aria-label="View the next side of the house" title="View the next side">⟳</button>
+<button id="house-read" class="round-close" type="button" aria-label="Read about the house" title="Read about the house (T)">T</button>
+</div></section>
+<dialog id="house-text" aria-labelledby="house-text-title">
+<form method="dialog"><button class="round-close" aria-label="Close explanation">×</button></form>
+<h2 id="house-text-title">A house someone can enter</h2>
+<ol><li>Build the floor, walls, windows, roof, and doorway.</li><li>Watch where the resident stops.</li><li>Add a landing and repeat the walk.</li></ol>
+<p>Each piece changes what the next person can do. In Mission 6, you’ll test that same idea on your neighborhood.</p>
+</dialog>
+<script type="module" src="./gallery.mjs?v=museum-contents"></script>
+<link rel="stylesheet" href="/shared/exhibit-narration.css?v=1"><script defer src="/shared/exhibit-narration.js?v=2"></script></body>
+</html>

@@ -1,0 +1,91 @@
+html.museum-folio, html.museum-folio body {
+  background: #f2f5f6 !important;
+}
+.museum-folio :is(#archive, .exhibit-book) {
+  position: fixed !important;
+  inset: 0 !important;
+  box-sizing: border-box !important;
+  width: 100% !important;
+  height: 100% !important;
+  max-width: none !important;
+  max-height: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow: auto !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  background: #f2f5f6 !important;
+  color: #203342 !important;
+  backdrop-filter: none !important;
+}
+.museum-folio :is(#archive, .exhibit-book) :is(.research-header,.research-contents,.research-page-turn,.journalToolbar) {
+  display: none !important;
+}
+.museum-folio :is(#archive, .exhibit-book) :is(.research-layout,.journal-v3,.research-page,.book-leaf,#page) {
+  width: 100% !important;
+  max-width: none !important;
+  height: auto !important;
+  max-height: none !important;
+  margin: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  background: #f2f5f6 !important;
+  color: #203342 !important;
+}
+.museum-folio #archive .journal-v3 {
+  display: block !important;
+}
+.museum-folio :is(#archive,.exhibit-book) :is(.research-page,#page) {
+  padding: clamp(10px, 1.5vw, 20px) !important;
+  box-sizing: border-box !important;
+}
+.museum-folio :is(#archive,.exhibit-book) .book-leaf {
+  padding: clamp(10px, 1.4vw, 18px) !important;
+  box-sizing: border-box !important;
+}
+.museum-folio :is(#archive,.exhibit-book) .book-spread {
+  border: 0 !important;
+  box-shadow: none !important;
+}
+.museum-folio :is(#archive,.exhibit-book) :is(h2,h3,h4,.research-lead,.research-credit,blockquote) {
+  color: #294655 !important;
+}
+@media(max-width:650px) {
+  .museum-folio :is(#archive,.exhibit-book) .book-spread {
+    display: block !important;
+  }
+}
+.museum-folio :is(#archive,.exhibit-book) .research-layout {
+  display: block !important;
+  padding: 0 !important;
+}
+.museum-folio :is(#archive,.exhibit-book) .book-spread::after {
+  display: none !important;
+}
+.museum-folio #archive .journal-v3 #page {
+  padding-top: clamp(14px, 2vw, 26px) !important;
+}
+.museum-folio #archive .journal-v3 #page > .eyebrow:first-child {
+  margin-top: 0;
+}
+/* In the museum reader the entire folio scrolls from its top edge. */
+.museum-folio #archive.overlay:not(.hidden) {
+  display: block !important;
+  scrollbar-width: thin;
+  scrollbar-color: #9bb2c1 #f2f5f6;
+}
+.museum-folio #archive .journal-v3,
+.museum-folio #archive .journal-v3 #page {
+  overflow: visible !important;
+}
+
+@media (min-width: 720px) {
+  .museum-folio :is(#archive,.exhibit-book) :is(.research-layout,.journal-v3) {
+    zoom: .93;
+  }
+}
+.museum-folio :is(#archive,.exhibit-book) .research-page h3 {
+  font-size: clamp(26px, 3.8vw, 46px);
+}

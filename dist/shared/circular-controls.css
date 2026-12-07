@@ -1,0 +1,69 @@
+/* Shared control shapes for the museum and its exhibits. */
+:root {
+  --museum-icon-diameter: 38px;
+  --museum-label-diameter: 68px;
+}
+button:not(.portal,.reference-station,.forest-portal),
+input:is([type=button],[type=submit],[type=reset]) {
+  border-radius: 50% !important;
+}
+button:not(.portal,.reference-station,.forest-portal,.photo-point),
+input:is([type=button],[type=submit],[type=reset]) {
+  --museum-control-diameter: var(--museum-label-diameter);
+  box-sizing: border-box;
+  inline-size: var(--museum-control-diameter) !important;
+  block-size: var(--museum-control-diameter) !important;
+  min-inline-size: var(--museum-control-diameter) !important;
+  min-block-size: var(--museum-control-diameter) !important;
+  max-inline-size: none !important;
+  max-block-size: none !important;
+  flex: 0 0 auto !important;
+  padding: 7px !important;
+  text-align: center;
+  white-space: normal !important;
+  overflow-wrap: break-word;
+  line-height: 1.15;
+}
+button:is(.icon-control,.station-icon,.tool,.round-close,.close,.book-close,.film-close-circle,.museum-tool,
+  [data-move],[data-key],[data-close],[data-close-film],[data-play-film],[data-film-sound],
+  #closeArchive,#walkReset,#golden-return,#mapOpen,#bookOpen,#reset,#exit,#play,#prev,#next,#restart,
+  #bookPrev,#bookNext,#bookVisit,#stbook,#motion,#record,#finish,#readLeaf,#labLeaf,#applyLeaf),
+button:has(>svg:only-child) {
+  --museum-control-diameter: var(--museum-icon-diameter);
+  padding: 0 !important;
+}
+/* Chapter and index rows retain their full labels beside a circular action cue. */
+:is(#chapterTabs,.book-pages,.book-sections,.research-contents,.research-page-turn) button {
+  inline-size: auto !important;
+  block-size: auto !important;
+  min-inline-size: 0 !important;
+  min-block-size: 36px !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  padding: 4px 6px !important;
+  text-align: start;
+}
+.book-pages button { width: 100% !important; }
+:is(#chapterTabs,.book-pages,.book-sections,.research-contents,.research-page-turn) button::before {
+  content: '›';
+  display: inline-grid;
+  place-items: center;
+  flex: 0 0 24px;
+  inline-size: 24px;
+  block-size: 24px;
+  border: 1px solid currentColor;
+  border-radius: 50% !important;
+  font-size: 1.1rem;
+}
+#chapterTabs .film-entry::before { content: '▷'; }
+:is(#chapterTabs,.book-pages,.book-sections,.research-contents,.research-page-turn) button:is(:hover,[aria-current]:not([aria-current=false]),[aria-selected=true])::before {
+  background: color-mix(in srgb,currentColor 17%,transparent);
+}
+.research-contents button[aria-current=page] { color: #f3dbad; }
+@media (max-width: 640px) {
+  :root { --museum-icon-diameter: 36px; --museum-label-diameter: 68px; }
+}

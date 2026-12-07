@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Synthetic Apiary · Workshop blueprint</title>
+<link rel="stylesheet" href="../workshop.css?v=ink-and-silk">
+<style>
+body{margin:0;background:#0e1415;color:#f8efe3;font:16px/1.55 system-ui}
+main{max-width:740px;margin:24px auto;padding:0 16px}
+#workshop{position:static;margin:0 auto;max-height:none;box-sizing:border-box;width:100%;padding:clamp(12px,3vw,26px)}
+.workshop-body{max-height:none;overflow:visible}
+a{color:#f0ba86}
+button{background:#281e17;color:#f8efe3;border:1px solid #a9744a;border-radius:4px;padding:7px 12px}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid #ffb878;outline-offset:2px}
+button:disabled{opacity:.6}
+</style>
+<link rel="stylesheet" href="/shared/circular-controls.css?v=1"></head>
+<body><main>
+<p><a href="/apiary/">Back to the Synthetic Apiary</a></p>
+<dialog id="workshop" aria-labelledby="workshop-title" open>
+<div class="workshop-header"><h1 id="workshop-title">Build a City Block</h1></div>
+<div class="workshop-body"></div>
+</dialog>
+</main>
+<script type="module">
+import {createWorkshop} from '../city.mjs?v=silk-threshold';
+const activity=createWorkshop(document.querySelector('#workshop'), index=>window.open('/apiary/?station='+(index+1),'_blank','noopener'), {standalone:true});
+activity.openAt(activity.nextRole());
+</script>
+</body></html>

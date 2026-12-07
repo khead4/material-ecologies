@@ -1,0 +1,14 @@
+.exhibit-listen{display:flex;align-items:center;gap:.65rem;margin:0 0 .7rem;min-height:38px;text-align:left}
+.exhibit-listen button{display:inline-flex;align-items:center;justify-content:center;gap:.35rem;min-height:38px;padding:.25rem .7rem;border-radius:999px;border:1px solid currentColor;background:transparent;color:inherit;font:600 .78rem system-ui;cursor:pointer}
+.exhibit-listen button:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+.exhibit-listen svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.exhibit-listen [role=status]{font:.75rem system-ui}
+.exhibit-reflection>.exhibit-listen{position:fixed;top:14px;left:14px;z-index:10;padding:.2rem .45rem;background:rgba(0,0,0,.64);border-radius:999px;color:#fff}
+.walkthrough #frontalTextPanel{width:min(500px,calc(100vw - 26px));max-height:min(72dvh,660px);bottom:auto;background:rgba(6,7,7,.80);backdrop-filter:blur(10px);--reader-inset:clamp(14px,2vw,23px)}
+body #exhibit-text{width:min(410px,calc(100vw - 28px));max-height:min(67dvh,580px);background:rgba(7,8,8,.80);backdrop-filter:blur(10px);padding:clamp(14px,2vw,23px)}
+#stair-text,#house-text,#chapterInfo{max-width:min(530px,calc(100vw - 28px));background:rgba(7,9,9,.82);backdrop-filter:blur(12px)}
+#caption span{max-inline-size:43ch;background:rgba(7,10,9,.69);padding:.28em .5em}
+@media(max-width:680px){
+  .walkthrough #frontalTextPanel,body #exhibit-text{width:calc(100% - 28px);max-height:58dvh}
+  #caption span{max-inline-size:100%}
+}
